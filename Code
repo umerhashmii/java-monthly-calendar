@@ -1,0 +1,47 @@
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.util.Scanner;
+
+public class CalendarPrinter {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Take input from user
+        System.out.print("Enter year: ");
+        int year = sc.nextInt();
+        System.out.print("Enter month (1-12): ");
+        int month = sc.nextInt();
+
+        // Create LocalDate object for the first day of the month
+        LocalDate date = LocalDate.of(year, month, 1);
+        int lengthOfMonth = date.lengthOfMonth(); // Total days in that month
+        DayOfWeek firstDay = date.getDayOfWeek(); // Find the first day of the month
+
+        // Print month and year
+        String monthName = date.getMonth().toString().substring(0, 1) +
+                date.getMonth().toString().substring(1).toLowerCase();
+        System.out.println("\nCalendar for the month of " + monthName + ", " + year);
+        System.out.println("Su  Mo  Tu  We  Th  Fr  Sa");
+
+        // Find position of first day (0=Sunday, 6=Saturday)
+        int start = firstDay.getValue() % 7; // Sunday=0, Monday=1, ..., Saturday=6
+
+        // Print leading spaces
+        for (int i = 0; i < start; i++) {
+            System.out.print("    ");
+        }
+
+        // Print days
+        for (int day = 1; day <= lengthOfMonth; day++) {
+            System.out.printf("%-4d", day);
+
+            // Move to next line after Saturday
+            if ((day + start) % 7 == 0) {
+                System.out.println();
+            }
+        }
+
+        System.out.println(); // Final newline
+        sc.close();
+    }
+}
